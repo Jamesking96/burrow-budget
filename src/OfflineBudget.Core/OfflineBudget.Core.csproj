@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Core logic for Burrow.
+    Deliberately has ZERO NuGet package references and uses no networking APIs.
+    Everything (encryption, JSON, compression) comes from the .NET base class library.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>OfflineBudget.Core</RootNamespace>
+  </PropertyGroup>
+
+  <!-- No HTTP types in scope (the SDK adds this global using by default). -->
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

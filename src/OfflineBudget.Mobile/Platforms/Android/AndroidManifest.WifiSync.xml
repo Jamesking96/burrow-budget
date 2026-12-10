@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Wi-Fi SYNC EDITION manifest. Same as the offline Release manifest, except INTERNET is allowed so the
+  phone can talk directly to your PC on your home network while you sync. The app's code refuses any
+  address that isn't on your home network, and nothing else in the app uses the network.
+  Backups to Google Drive and device-to-device transfer stay disabled.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+  <!-- Receipt scanner: taking a photo of a receipt. Asked for only when you tap "Take a photo". -->
+  <uses-permission android:name="android.permission.CAMERA" />
+  <application android:allowBackup="false"
+               android:fullBackupContent="false"
+               android:dataExtractionRules="@xml/data_extraction_rules"
+               android:icon="@mipmap/appicon"
+               android:roundIcon="@mipmap/appicon_round"
+               android:label="Burrow"
+               android:supportsRtl="true">
+    <!-- Receipt scanner: Google ML Kit's usage-statistics uploader ("datatransport") is removed, so the
+         text-recognition library has nothing to send reports with. Recognition itself is fully on-device. -->
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
+  </application>
+  <!-- Receipt scanner: lets the app ask the camera app for a photo. -->
+  <queries>
+    <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+  </queries>
+</manifest>

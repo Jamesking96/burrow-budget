@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Burrow for Android (.NET MAUI).
+    Shares OfflineBudget.Core with the desktop app, so both read/write the same encrypted .obudget file.
+
+    Offline guarantee: the Release manifest strips the INTERNET permission, so Android itself
+    blocks every network connection from this app. Verify with:
+      aapt2 dump permissions Burrow.apk
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OfflineBudget.Mobile</RootNamespace>
+    <AssemblyName>OfflineBudget.Mobile</AssemblyName>
+
+    <ApplicationTitle>Burrow</ApplicationTitle>
+    <ApplicationId>uk.offlinebudget.app</ApplicationId>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+
+    <!-- Produce a plain .apk you can copy to a phone (not just an .aab for the Play Store). -->
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <AndroidPackageFormats Condition="'$(Configuration)' == 'Release'">apk;aab</AndroidPackageFormats>
+  </PropertyGroup>
+
+  <!--
+    Manifest selection. NOTE: there is deliberately no Platforms\Android\AndroidManifest.xml, because MAUI
+    always uses that file if it exists and would ignore the choice below.
+      Debug            -> AndroidManifest.Debug.xml     (debugger adds INTERNET itself; never ship Debug builds)
+      Release          -> AndroidManifest.Release.xml   (INTERNET stripped: Android blocks all network use)
+      Release + WifiSync -> AndroidManifest.WifiSync.xml (INTERNET allowed for home-Wi-Fi sync only)
+  -->
+  <PropertyGroup>
+    <AndroidManifest>Platforms\Android\AndroidManifest.Debug.xml</AndroidManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' And '$(WifiSync)' != 'true'">
+    <AndroidManifest>Platforms\Android\AndroidManifest.Release.xml</AndroidManifest>
+  </PropertyGroup>
+
+  <!--
+    OPTIONAL Wi-Fi sync edition: build with -p:WifiSync=true (build-android.bat wifi).
+    This edition is allowed to use the network so it can talk to your PC on your home Wi-Fi.
+    The code only ever connects to home-network addresses, but Android no longer enforces offline.
+  -->
+  <PropertyGroup Condition="'$(WifiSync)' == 'true'">
+    <DefineConstants>$(DefineConstants);WIFI_SYNC</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' And '$(WifiSync)' == 'true'">
+    <AndroidManifest>Platforms\Android\AndroidManifest.WifiSync.xml</AndroidManifest>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WifiSync)' == 'true'">
+    <ProjectReference Include="..\OfflineBudget.LanSync\OfflineBudget.LanSync.csproj" />
+  </ItemGroup>
+
+  <!-- Screenshot/test builds only: seeds a demo budget and allows screenshots. Never set for real builds. -->
+  <PropertyGroup Condition="'$(ObScreenshots)' == 'true'">
+    <DefineConstants>$(DefineConstants);OB_SCREENSHOTS</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Optional release signing: pass -p:ObKeystore=path -p:ObKeyAlias=alias (build-android.bat does this and asks for the password). -->
+  <PropertyGroup Condition="'$(ObKeystore)' != ''">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(ObKeystore)</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>$(ObKeyAlias)</AndroidSigningKeyAlias>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.png" Color="#0F766E" />
+    <MauiImage Include="Resources\Images\*" />
+    <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#0F766E" BaseSize="160,160" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MAUI, the AndroidX Biometric binding for fingerprint unlock, and Google ML Kit's BUNDLED text
+         recognition for the receipt scanner (the model ships inside the APK; it never downloads anything).
+         ML Kit's usage-logging components are removed in every manifest. -->
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <!-- 1.1.0.30 matches the AndroidX versions MAUI 10 uses (newer ones cause version conflicts). -->
+    <PackageReference Include="Xamarin.AndroidX.Biometric" Version="1.1.0.30" />
+    <!-- 116.0.1.5 is the newest that matches MAUI 10's AndroidX versions (later ones cause duplicate-class build errors). -->
+    <PackageReference Include="Xamarin.Google.MLKit.TextRecognition" Version="116.0.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OfflineBudget.Core\OfflineBudget.Core.csproj" />
+  </ItemGroup>
+
+</Project>

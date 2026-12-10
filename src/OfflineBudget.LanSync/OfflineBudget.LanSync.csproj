@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    OPTIONAL Wi-Fi sync. Only referenced by the "Wi-Fi sync" editions (built with -p:WifiSync=true).
+    The default offline editions do not include this assembly at all.
+    It only talks to private home-network addresses (192.168.x.x, 10.x.x.x, 172.16-31.x.x) and
+    refuses anything else. No third-party packages.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OfflineBudget.LanSync</RootNamespace>
+  </PropertyGroup>
+
+</Project>

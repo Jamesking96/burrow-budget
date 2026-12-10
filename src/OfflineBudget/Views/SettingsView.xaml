@@ -1,0 +1,98 @@
+<UserControl x:Class="OfflineBudget.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource PageTitle}" Margin="0,0,0,14" />
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Budget" Style="{StaticResource SectionTitle}" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="Pay day (budget period start)" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="PayDay" Width="120" HorizontalAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,24,0">
+                            <TextBlock Text="Lock automatically after" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="AutoLock" Width="150" HorizontalAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Remind me about bills due within" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="ReminderDays" Width="120" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource Muted}" FontSize="12" Margin="0,8,0,0"
+                               Text="Changing the pay day re-slices periods. Amounts you already assigned stay with the period they were assigned in." />
+                    <Button Content="Save settings" Style="{StaticResource Primary}" Click="OnSaveSettings" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Password" Style="{StaticResource SectionTitle}" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,16,0"><TextBlock Text="Current password" Style="{StaticResource FieldLabel}" /><PasswordBox x:Name="CurrentPw" Width="200" /></StackPanel>
+                        <StackPanel Margin="0,0,16,0"><TextBlock Text="New password" Style="{StaticResource FieldLabel}" /><PasswordBox x:Name="NewPw" Width="200" /></StackPanel>
+                        <StackPanel><TextBlock Text="Confirm new password" Style="{StaticResource FieldLabel}" /><PasswordBox x:Name="ConfirmPw" Width="200" /></StackPanel>
+                    </WrapPanel>
+                    <TextBlock x:Name="PwMessage" Margin="0,8,0,0" TextWrapping="Wrap" />
+                    <Button Content="Change password" Click="OnChangePassword" HorizontalAlignment="Left" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Your data" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="Budget file" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="FilePath" IsReadOnly="True" Background="#F8F9FB" />
+                    <TextBlock x:Name="CloudWarning" Foreground="#9A6700" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0" />
+                    <TextBlock Style="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0"
+                               Text="Saved automatically after every change. The previous version is kept next to it as .bak (also encrypted)." />
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button Content="Open folder" Click="OnOpenFolder" />
+                        <Button Content="Save encrypted backup copy…" Click="OnBackup" ToolTip="Same password. Good for a USB stick." />
+                        <Button Content="Export transactions to CSV…" Click="OnExportCsv" ToolTip="Unencrypted. Use with care." Margin="0" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Import rules" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Muted}" FontSize="12" Margin="0,0,0,8"
+                               Text="When an imported bank description contains the text, the category is set automatically. The first matching rule wins." />
+                    <DataGrid x:Name="RulesGrid" IsReadOnly="True" Height="200" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Description contains" Binding="{Binding Contains}" Width="*" />
+                            <DataGridTextColumn Header="Category" Binding="{Binding CategoryText}" Width="*" />
+                            <DataGridTextColumn Header="Rename payee to" Binding="{Binding Rename}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="+ Add rule" Click="OnAddRule" />
+                        <Button Content="Edit…" Click="OnEditRule" />
+                        <Button Content="Delete" Style="{StaticResource DangerButton}" Click="OnDeleteRule" />
+                        <Button Content="Apply rules to uncategorised transactions" Click="OnApplyRules" Margin="0" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Saved CSV layouts" Style="{StaticResource SectionTitle}" />
+                    <ListBox x:Name="MappingsList" Height="90" DisplayMemberPath="Name" />
+                    <Button Content="Forget selected layout" Click="OnDeleteMapping" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Privacy" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap"
+                               Text="Burrow contains no networking code and uses no third-party packages. It makes no web requests, sends no telemetry and has no update check. Your budget is a single file encrypted with AES-256-GCM, with the key derived from your password using PBKDF2-SHA256 (600,000 iterations). Your password is never stored. See README.md for how to check this yourself and how to block the app in Windows Firewall." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

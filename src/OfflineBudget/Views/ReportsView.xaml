@@ -1,0 +1,64 @@
+<UserControl x:Class="OfflineBudget.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:OfflineBudget.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20">
+            <DockPanel>
+                <TextBlock Text="Reports" Style="{StaticResource PageTitle}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource IconButton}" Content="◀" Click="OnPrev" />
+                    <TextBlock x:Name="PeriodLabel" FontSize="15" FontWeight="SemiBold" MinWidth="230" TextAlignment="Center" VerticalAlignment="Center" Margin="6,0" />
+                    <Button Style="{StaticResource IconButton}" Content="▶" Click="OnNext" />
+                    <Button Content="This period" Click="OnToday" Margin="6,0,0,0" />
+                </StackPanel>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="0,14,0,14">
+                <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Income" Style="{StaticResource CardLabel}" />
+                        <TextBlock x:Name="IncomeValue" Style="{StaticResource CardValue}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Spending" Style="{StaticResource CardLabel}" />
+                        <TextBlock x:Name="SpendValue" Style="{StaticResource CardValue}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Left over" Style="{StaticResource CardLabel}" />
+                        <TextBlock x:Name="NetValue" Style="{StaticResource CardValue}" />
+                        <TextBlock x:Name="SavingsRate" Style="{StaticResource Muted}" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="12-period average spend" Style="{StaticResource CardLabel}" />
+                        <TextBlock x:Name="AvgValue" Style="{StaticResource CardValue}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Text="Spending by category" Style="{StaticResource SectionTitle}" />
+                        <CheckBox x:Name="ByGroup" Content="Combine into groups" HorizontalAlignment="Right" Checked="OnByGroupChanged" Unchecked="OnByGroupChanged" Margin="0" />
+                    </DockPanel>
+                    <c:HBarChart x:Name="CategoryChart" />
+                    <TextBlock x:Name="UncatNote" Style="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Income vs spending (last 12 periods)" Style="{StaticResource SectionTitle}" />
+                    <c:ColumnChart x:Name="TrendChart" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

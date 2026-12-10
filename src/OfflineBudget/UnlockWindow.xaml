@@ -1,0 +1,73 @@
+<Window x:Class="OfflineBudget.UnlockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Burrow" Width="460" Icon="pack://application:,,,/Burrow;component/Assets/app.ico" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource PageBg}">
+    <StackPanel Margin="28,24">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <Image Source="pack://application:,,,/Burrow;component/Assets/app.ico" Width="36" Height="36" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="Burrow" Style="{StaticResource PageTitle}" VerticalAlignment="Center" Margin="0" />
+        </StackPanel>
+        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,16"
+                   Text="Your budget is stored in one encrypted file on this PC. The app has no network access." />
+
+        <TextBlock Text="Budget file" Style="{StaticResource FieldLabel}" />
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Change…" Click="OnBrowse" Margin="6,0,0,0" />
+            <TextBox x:Name="PathBox" IsReadOnly="True" Background="#F8F9FB" />
+        </DockPanel>
+        <TextBlock x:Name="CloudWarning" Visibility="Collapsed" Foreground="#9A6700" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12" />
+
+        <!-- Unlock existing -->
+        <StackPanel x:Name="UnlockPanel">
+            <TextBlock Text="Password" Style="{StaticResource FieldLabel}" />
+            <PasswordBox x:Name="UnlockPassword" KeyDown="OnUnlockKey" />
+            <DockPanel Margin="0,16,0,0" LastChildFill="False">
+                <Button x:Name="UnlockButton" Style="{StaticResource Primary}" Content="Unlock" Click="OnUnlock" Padding="22,7" />
+                <Button DockPanel.Dock="Right" Content="Create a new budget" Click="OnSwitchToCreate" Margin="0" />
+            </DockPanel>
+        </StackPanel>
+
+        <!-- Create new -->
+        <StackPanel x:Name="CreatePanel" Visibility="Collapsed">
+            <TextBlock Text="Choose a password (at least 8 characters)" Style="{StaticResource FieldLabel}" />
+            <PasswordBox x:Name="NewPassword" />
+            <TextBlock Text="Confirm password" Style="{StaticResource FieldLabel}" />
+            <PasswordBox x:Name="ConfirmPassword" />
+            <Border Style="{StaticResource Banner}" Margin="0,10,0,0">
+                <TextBlock TextWrapping="Wrap" FontSize="12"
+                           Text="There is no password reset. If you forget it, the budget can't be opened, by you or anyone else. Consider storing it in a password manager." />
+            </Border>
+
+            <TextBlock Text="Which day of the month are you paid? Budget periods start on this day." Style="{StaticResource FieldLabel}" TextWrapping="Wrap" />
+            <ComboBox x:Name="PayDayCombo" Width="90" HorizontalAlignment="Left" />
+            <TextBlock Style="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0"
+                       Text="If your pay day moves around (e.g. weekends), pick the earliest it usually lands." />
+
+            <TextBlock Text="Your main account" Style="{StaticResource FieldLabel}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="130" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="AccountName" Text="Current account" />
+                <ComboBox x:Name="AccountTypeCombo" Grid.Column="2" />
+            </Grid>
+            <TextBlock Text="Its balance right now (£)" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="StartingBalance" Width="140" HorizontalAlignment="Left" Text="0.00" />
+
+            <CheckBox x:Name="StarterCategories" IsChecked="True" Margin="0,12,0,0"
+                      Content="Start with UK starter categories (rent, council tax, groceries…)" />
+
+            <DockPanel Margin="0,18,0,0" LastChildFill="False">
+                <Button x:Name="CreateButton" Style="{StaticResource Primary}" Content="Create budget" Click="OnCreate" Padding="22,7" />
+                <Button DockPanel.Dock="Right" Content="Open an existing budget" Click="OnSwitchToUnlock" Margin="0" />
+            </DockPanel>
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
+        <TextBlock x:Name="BusyText" Foreground="{StaticResource TextMuted}" Margin="0,12,0,0" Visibility="Collapsed" />
+    </StackPanel>
+</Window>

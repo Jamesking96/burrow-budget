@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Dependency-free test runner. Run with: dotnet run, project tests/OfflineBudget.Tests -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- No HTTP types in scope (the SDK adds this global using by default). -->
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OfflineBudget.Core\OfflineBudget.Core.csproj" />
+    <ProjectReference Include="..\..\src\OfflineBudget.LanSync\OfflineBudget.LanSync.csproj" />
+  </ItemGroup>
+
+</Project>

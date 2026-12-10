@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Applies to every project in this repository.
+    Reproducible builds that never embed the folder they were built in (so no local paths or
+    user names end up inside Burrow.exe, the DLLs or the APK).
+  -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=./</PathMap>
+  </PropertyGroup>
+</Project>

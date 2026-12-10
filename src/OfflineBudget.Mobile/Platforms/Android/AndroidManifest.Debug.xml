@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug manifest. The app only asks for the camera (receipt photos). (Debug builds get INTERNET added
+     automatically for the debugger; Release builds use AndroidManifest.Release.xml which strips it.) -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <!-- Receipt scanner: taking a photo of a receipt. Asked for only when you tap "Take a photo". -->
+  <uses-permission android:name="android.permission.CAMERA" />
+  <application android:allowBackup="false"
+               android:fullBackupContent="false"
+               android:dataExtractionRules="@xml/data_extraction_rules"
+               android:icon="@mipmap/appicon"
+               android:roundIcon="@mipmap/appicon_round"
+               android:label="Burrow"
+               android:supportsRtl="true">
+    <!-- Receipt scanner: Google ML Kit's usage-statistics uploader ("datatransport") is removed, so the
+         text-recognition library has nothing to send reports with. Recognition itself is fully on-device. -->
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
+  </application>
+  <!-- Receipt scanner: lets the app ask the camera app for a photo. -->
+  <queries>
+    <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+  </queries>
+</manifest>

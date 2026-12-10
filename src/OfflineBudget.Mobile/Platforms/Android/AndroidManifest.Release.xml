@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release manifest: guarantees the app CANNOT use the network.
+  tools:node="remove" strips these permissions even if a library or the build tools try to add them,
+  so Android refuses any connection attempt from this app.
+  Backups to Google Drive and device-to-device transfer are disabled; your budget only leaves
+  the phone when you export it yourself.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
+  <!-- Receipt scanner: taking a photo of a receipt. Asked for only when you tap "Take a photo". -->
+  <uses-permission android:name="android.permission.CAMERA" />
+  <application android:allowBackup="false"
+               android:fullBackupContent="false"
+               android:dataExtractionRules="@xml/data_extraction_rules"
+               android:icon="@mipmap/appicon"
+               android:roundIcon="@mipmap/appicon_round"
+               android:label="Burrow"
+               android:supportsRtl="true">
+    <!-- Receipt scanner: Google ML Kit's usage-statistics uploader ("datatransport") is removed, so the
+         text-recognition library has nothing to send reports with. Recognition itself is fully on-device. -->
+    <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+    <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" tools:node="remove" />
+    <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" tools:node="remove" />
+  </application>
+  <!-- Receipt scanner: lets the app ask the camera app for a photo. -->
+  <queries>
+    <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+  </queries>
+</manifest>

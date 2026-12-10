@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# Burrow - files that must never be committed
+# ---------------------------------------------------------------------------
+
+# Your budget data (encrypted, but still private) and anything exported from it
+*.obudget
+*.obudget.bak
+*.obudget.tmp
+last-file.txt
+*.csv
+!tests/**/*.csv
+
+# Android signing key - private; anyone with it can publish "updates" as you
+android-signing/
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Secrets / local environment
+.env
+.env.*
+*.secret
+*.pem
+
+# Build output
+bin/
+obj/
+publish/
+publish-wifi/
+release/
+*.apk
+*.aab
+TestResults/
+*.binlog
+
+# IDE / editor / tool state (can contain local paths and user names)
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.userprefs
+*.DotSettings.user
+.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Local scratch
+_to_delete/
+*.log
+*.tmp
+*.bak
+*.orig

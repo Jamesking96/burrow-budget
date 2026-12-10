@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Burrow - Windows desktop app (WPF).
+    No NuGet packages and no networking code. See README.md for how to verify this.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 10 (2004+) API surface: gives access to the built-in, on-device Windows OCR and PDF renderer used by the receipt scanner. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Burrow</AssemblyName>
+    <RootNamespace>OfflineBudget</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Burrow</Product>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Icon shown for the .exe in Explorer, Start and the taskbar -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- The SDK adds a global "using System.Net.Http;" by default. Remove it so no HTTP types are even in scope. -->
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- Embedded so windows can show it in their title bar -->
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OfflineBudget.Core\OfflineBudget.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    OPTIONAL Wi-Fi sync edition: publish.bat wifi  (= -p:WifiSync=true).
+    Adds OfflineBudget.LanSync, which only ever connects to a phone on your home network when you
+    click "Sync now". The default build doesn't include it, so it has no networking code at all.
+  -->
+  <PropertyGroup Condition="'$(WifiSync)' == 'true'">
+    <DefineConstants>$(DefineConstants);WIFI_SYNC</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WifiSync)' == 'true'">
+    <ProjectReference Include="..\OfflineBudget.LanSync\OfflineBudget.LanSync.csproj" />
+  </ItemGroup>
+
+</Project>

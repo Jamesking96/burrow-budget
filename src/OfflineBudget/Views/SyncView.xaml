@@ -1,0 +1,51 @@
+<UserControl x:Class="OfflineBudget.Views.SyncView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="860" HorizontalAlignment="Left">
+            <DockPanel Margin="0,0,0,4">
+                <TextBlock Text="Sync with your phone" Style="{StaticResource PageTitle}" />
+                <Button Content="❓  How to sync" Click="OnHelp" HorizontalAlignment="Right" Margin="0" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,16"
+                       Text="Syncing merges your PC and phone budgets. Changes made on either are kept, the newest edit wins, and both end up identical." />
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Sync by file (no network)" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,10"
+                               Text="On the phone, save a sync file (More → Sync) and copy it to this PC with a USB cable. Then merge it here, and send the result back to the phone." />
+                    <WrapPanel>
+                        <Button Style="{StaticResource Primary}" Content="Sync with a file from your phone…" Click="OnSyncFromFile" />
+                        <Button Content="Save a sync file for your phone…" Click="OnSaveForPhone" Margin="0" />
+                    </WrapPanel>
+                    <TextBlock x:Name="FileStatus" Margin="0,10,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Sync over Wi‑Fi" Style="{StaticResource SectionTitle}" />
+                    <StackPanel x:Name="WifiPanel">
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8"
+                                   Text="On the phone: More → Sync → Start Wi‑Fi sync. Type the address and 6-digit code it shows." />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="Phone's address" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="WifiAddress" Width="170" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="Code" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="WifiCode" Width="110" MaxLength="6" />
+                            </StackPanel>
+                            <Button x:Name="WifiButton" Style="{StaticResource Primary}" Content="Sync now" Click="OnWifiSync" VerticalAlignment="Bottom" />
+                        </WrapPanel>
+                        <TextBlock x:Name="WifiStatus" Margin="0,10,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock x:Name="WifiUnavailable" Style="{StaticResource Muted}" TextWrapping="Wrap" Visibility="Collapsed"
+                               Text="This is the offline edition, which has no networking code at all, so Wi‑Fi sync isn't included. Use sync by file, or build the Wi‑Fi editions for both devices (publish.bat wifi and build-android.bat wifi). See How to sync." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

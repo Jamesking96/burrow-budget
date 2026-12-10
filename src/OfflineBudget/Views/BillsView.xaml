@@ -1,0 +1,71 @@
+<UserControl x:Class="OfflineBudget.Views.BillsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="24,20">
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock Text="Bills &amp; Subscriptions" Style="{StaticResource PageTitle}" />
+            <Button Style="{StaticResource Primary}" Content="+ Add bill or subscription" Click="OnAdd" HorizontalAlignment="Right" Margin="0" />
+        </DockPanel>
+
+        <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,14,0,14">
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Bills per month" Style="{StaticResource CardLabel}" />
+                    <TextBlock x:Name="BillsMonthly" Style="{StaticResource CardValue}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Subscriptions per month" Style="{StaticResource CardLabel}" />
+                    <TextBlock x:Name="SubsMonthly" Style="{StaticResource CardValue}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Subscriptions per year" Style="{StaticResource CardLabel}" />
+                    <TextBlock x:Name="SubsYearly" Style="{StaticResource CardValue}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Due in the next 7 days" Style="{StaticResource CardLabel}" x:Name="DueSoonLabel" />
+                    <TextBlock x:Name="DueSoon" Style="{StaticResource CardValue}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <WrapPanel>
+                <Button Style="{StaticResource Primary}" Content="✓ Mark paid" Click="OnPaid" ToolTip="Record the payment and move to the next due date" />
+                <Button Content="Skip this one" Click="OnSkip" ToolTip="Move to the next due date without recording a payment" />
+                <Button Content="Edit…" Click="OnEdit" />
+                <Button Content="Pause / resume" Click="OnToggle" />
+                <Button Content="Delete" Style="{StaticResource DangerButton}" Click="OnDelete" />
+            </WrapPanel>
+            <TextBlock Style="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"
+                       Text="Already imported the payment from your bank? Use Skip so it isn't counted twice." />
+        </DockPanel>
+
+        <DataGrid x:Name="Grid" IsReadOnly="True" SelectionMode="Single" MouseDoubleClick="OnEdit">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*" />
+                <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="100" />
+                <DataGridTextColumn Header="How often" Binding="{Binding FrequencyText}" Width="120" />
+                <DataGridTextColumn Header="Next due" Binding="{Binding DueText}" SortMemberPath="Due" Width="100" />
+                <DataGridTemplateColumn Header="When" Width="140" SortMemberPath="Days">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Pill}" Background="{Binding WhenBg}" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding WhenText}" FontSize="12" />
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Category" Binding="{Binding CategoryText}" Width="2*" />
+                <DataGridTextColumn Header="Paid from" Binding="{Binding AccountText}" Width="*" />
+                <DataGridTextColumn Header="Per month" Binding="{Binding MonthlyText}" Width="100" ElementStyle="{StaticResource RightText}" />
+                <DataGridTextColumn Header="Amount" Binding="{Binding AmountText}" Width="100" ElementStyle="{StaticResource RightText}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
