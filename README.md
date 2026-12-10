@@ -172,3 +172,7 @@ Turn it on in Settings → Privacy & security.
 - **New fingerprints switch it off.** If a new fingerprint is added to the phone, Android invalidates that key and the app goes back to asking for your password.
 - **The password always works too.**
 - **Changing the password, or replacing the budget file, turns fingerprint unlock off.** Switch it on again afterwards.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Burrow comes with no warranty: keep your own backups of your budget file.
